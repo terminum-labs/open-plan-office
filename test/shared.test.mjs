@@ -1,0 +1,176 @@
+// agents that come in over the Agent Client Protocol
+import assert from 'node:assert/strict';
+import { existsSync, symlinkSync } from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { words } from '../office/kinds.mjs';
+import { open, wait } from './office.mjs';
+const BIN = path.join(import.meta.dirname, 'acp-agent.mjs'), cmd = (o = '') => `"${process.execPath}" "${BIN}" ${o}`;
+const said = (a) => a.msgs.filter((m) => m.f === 'it').map((m) => m.t).join('\n'), sys = (a) => a.msgs.filter((m) => m.f === 'sys').map((m) => m.t).join('\n');
+const reply = async (O, a, option) => {
+  await O.call('answer', { id: a.id, ask: a.ask.id, option });
+  await O.until(() => !a.ask);
+};
+const add = async (O, o, name = 'Mine') => (await O.call('addKind', { name, cmd: cmd(o) })).id;
+test('a command is cut into words, and never handed to a shell', () => {
+  assert.deepEqual(words('  a "b c"  \'d e\'f "" '), ['a', 'b c', 'd ef', '']);
+  assert.match(words('~/x')[0], /^\/.*\/x$/);
+  for (const x of ['a | b', 'a && b', 'a; b', 'a > b', 'a $(b)', 'a `b`', 'a "b']) assert.throws(() => words(x));
+});
+test('only a program that speaks the protocol can be added', async (t) => {
+  const O = await open(t);
+  await assert.rejects(O.call('addKind', { name: 'X', cmd: 'no-such-program-here acp' }), /no program/);
+  await assert.rejects(O.call('addKind', { name: 'X', cmd: cmd('--crash') }), /line 3 is not valid/);
+  await assert.rejects(O.call('addKind', { name: 'X', cmd: `"${process.execPath}" -e "process.stdin.on('data',()=>process.exit())"` }), /stopped/);
+  await assert.rejects(O.call('addKind', { name: 'codex', cmd: cmd() }), /already/);
+  assert.equal((await O.call('room')).kinds.filter((k) => k.own).length, 0);
+  const id = await add(O, '--chatty');
+  const a = await O.hire('Ann', { run: id });
+  await assert.rejects(O.call('dropKind', { id }), /Ann still runs on it/);
+  await O.call('fire', { id: a.id });
+  await O.call('dropKind', { id });
+  assert.equal((await O.call('room')).kinds.filter((k) => k.own).length, 0);
+});
+test('talks, knows the rules once, counts what it used', async (t) => {
+  const O = await open(t), a = await O.hire('Ann', { run: await add(O, '--resume') });
+  await O.say(a, 'who');
+  await O.done(a);
+  assert.match(said(a), /vendor\/small\|rules\|Done/);
+  await O.say(a, 'who');
+  await O.done(a, 2);
+  assert.match(said(a), /vendor\/small\|no rules\|Done/);
+  await O.until(() => a.use?.usd === .5);
+  assert.equal(a.use.n, 4000);
+  assert.doesNotMatch(JSON.stringify(await O.call('room')), /ses-/);
+});
+test('models: only what it offers, from the next answer on, without a new start', async (t) => {
+  const O = await open(t), run = await add(O, ''), a = await O.hire('Ann', { run });
+  await O.say(a, 'who');
+  await O.done(a);
+  assert.deepEqual((await O.call('models', { run })).list.map((m) => m.id), ['vendor/small', 'vendor/big']);
+  await O.call('change', { id: a.id, model: 'nonsense' });
+  assert.notEqual(a.model, 'nonsense');
+  await O.call('change', { id: a.id, model: 'vendor/big' });
+  await O.say(a, 'who');
+  await O.done(a, 2);
+  assert.match(said(a), /vendor\/big\|no rules/);
+  await O.call('change', { id: a.id, model: '' });
+  await O.say(a, 'who');
+  await O.done(a, 3);
+  assert.match(said(a).split('Done').at(-2), /vendor\/small/);
+});
+test('asks before it writes or runs, and shows exactly what', async (t) => {
+  const O = await open(t), a = await O.hire('Ann', { run: await add(O, '') }), made = path.join(a.cwd, 'made.txt');
+  await O.say(a, 'shell');
+  await O.until(() => a.ask);
+  assert.equal(a.ask.d, "rm -r 'x y'", 'one thing with a space in its name, not two');
+  assert.deepEqual(a.ask.o.map((o) => o.t), ['Allow once', 'Don’t allow', 'Allow commands until this job is done', 'Always']);
+  await reply(O, a, 'n');
+  await O.done(a);
+  assert.match(said(a), /refused/);
+  await O.say(a, 'write');
+  await O.until(() => a.ask);
+  assert.match(a.ask.diff, /\+made/);
+  assert.ok(!existsSync(made));
+  await reply(O, a, 'y');
+  await O.done(a, 2);
+  assert.ok(existsSync(made));
+});
+test('“Edits files” says yes inside the folder only, “Decides alone” to everything', async (t) => {
+  const O = await open(t), run = await add(O, ''), a = await O.hire('Ann', { run, trust: 'edits' });
+  await O.say(a, 'write');
+  await O.done(a);
+  assert.ok(existsSync(path.join(a.cwd, 'made.txt')));
+  symlinkSync(O.dir, path.join(a.cwd, 'link'));
+  await O.say(a, 'write link');
+  await O.until(() => a.ask);
+  await reply(O, a, 'n');
+  await O.done(a, 2);
+  await O.say(a, 'write outside');
+  await O.until(() => a.ask);
+  await reply(O, a, 'n');
+  await O.done(a, 3);
+  await O.say(a, 'shell');
+  await O.until(() => a.ask);
+  await reply(O, a, 'n');
+  await O.done(a, 4);
+  await O.call('change', { id: a.id, trust: 'auto' });
+  await O.say(a, 'shell');
+  await O.done(a, 5);
+  assert.match(said(a), /allowed/);
+});
+test('stops, and can be talked to again', async (t) => {
+  const O = await open(t), a = await O.hire('Ann', { run: await add(O, '') });
+  await O.say(a, 'long');
+  await O.until(() => a.talk);
+  await wait(400);
+  await O.call('halt', { id: a.id });
+  await O.until(() => /Stopped/.test(sys(a)));
+  await O.say(a, 'hello');
+  await O.done(a);
+});
+for (const [o, again] of [['--resume', true], ['--load', true], ['', false]]) {
+  test(`after a restart: ${o || 'one that keeps nothing'}`, async (t) => {
+    const O = await open(t);
+    let a = await O.hire('Ann', { run: await add(O, o) });
+    await O.say(a, 'hello');
+    await O.done(a);
+    await O.stop();
+    await O.start();
+    a = [...O.A.values()][0];
+    assert.equal(O.room.kinds.filter((k) => k.own).length, 1);
+    await O.say(a, 'who');
+    await O.done(a, 2);
+    assert.equal(/\|no rules\|/.test(said(a)), again);
+    assert.equal(/no longer on this computer/.test(sys(a)), !again);
+    assert.doesNotMatch(said(a), /OLD WORDS/);
+  });
+}
+test('signed out, broken or too new: said in plain words', async (t) => {
+  const O = await open(t);
+  const out = await add(O, '--out', 'Out');
+  assert.equal((await O.call('room')).runs[out], 'signin');
+  const a = await O.hire('Ann', { run: await add(O, '--signedout', 'Two') });
+  await O.say(a, 'hello');
+  await O.until(() => /Sign in first/.test(sys(a)));
+  assert.equal((await O.call('room')).runs[a.run], 'signin');
+  const b = await O.hire('Bob', { run: await add(O, '--v2', 'Three') });
+  await O.say(b, 'hello');
+  await O.until(() => /newer version of the protocol/.test(sys(b)));
+  const c = await O.hire('Cid', { run: await add(O, '', 'Four') });
+  await O.say(c, 'fail');
+  await O.until(() => /The model is not available/.test(sys(c)));
+});
+test('the known ones start with their own command, and earlier conversations are listed', async (t) => {
+  const O = await open(t, { DEVIN_BIN: BIN, GEMINI_BIN: BIN, DEVINCLOUD_BIN: BIN }), { runs, kinds } = await O.call('room');
+  assert.equal(runs.devin, 'ready');
+  assert.equal(runs.devincloud, 'ready');
+  assert.equal(runs.gemini, 'ready');
+  assert.ok(kinds.find((k) => k.id === 'copilot').get);
+  const a = await O.hire('Ann', { run: 'devin' });
+  await O.say(a, 'who');
+  await O.done(a);
+  const L = (await O.call('recent', { run: await add(O, '--resume') })).list;
+  assert.equal(L[0].title, 'An earlier talk');
+});
+
+test('Grok keeps its own way in: signs in, gets the rules with the conversation, asks, comes back after a restart', async (t) => {
+  const O = await open(t, { GROK_BIN: BIN });
+  let a = await O.hire('Ann', { run: 'grok' });
+  await O.say(a, 'who');
+  await O.done(a);
+  assert.match(said(a), /\|own rules\|/);
+  await O.say(a, 'write');
+  await O.until(() => a.ask);
+  await reply(O, a, 'y');
+  await O.done(a, 2);
+  assert.ok(existsSync(path.join(a.cwd, 'made.txt')));
+  await O.stop();
+  await O.start();
+  a = [...O.A.values()][0];
+  await O.say(a, 'who');
+  await O.done(a, 3);
+  assert.equal(said(a).match(/\|own rules\|/g).length, 2);
+  assert.doesNotMatch(said(a), /OLD WORDS/);
+  assert.doesNotMatch(sys(a), /no longer on this computer/);
+});

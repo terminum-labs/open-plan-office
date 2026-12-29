@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Open Plan</title>
+    <meta name="claude:search"
+      content="A walkable, realistic 3D office opposite St Paul's in London where AI agents are people. Create an agent, give it a job, and it walks in, sits down and works. Agents come over or call out when they are ready, finished or need a decision, and you answer in the room. Meetings at a table, up to 100 agents. Runs Claude Code, Codex and Grok agents, and Grok bots, when started on your own computer; this page is a sample. Also: virtual office, metaverse workspace, Slack alternative, Grok Bot.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="c" aria-label="3D office. Use the list of agents to reach anyone without walking."></canvas>
+    <div id="tags" aria-hidden="true"></div>
+    <aside id="side" aria-label="Agents">
+      <header><h1>Open Plan</h1><button id="plus" class="round" aria-label="New agent" title="New agent (N)"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>
+      <input id="find" type="search" placeholder="Search" aria-label="Search agents">
+      <nav id="list"></nav>
+      <footer><button id="meetb">Meeting</button><button id="pubb">Pub</button><button id="conb"><i id="dot"></i><span id="cont">Sample</span></button><button id="youb">You</button></footer>
+    </aside>
+    <button id="open" class="round"
+      aria-label="Show agents"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><b id="badge" hidden></b></button>
+    <div id="tools">
+      <span role="group"
+        aria-label="View"><button data-view="walk" aria-pressed="true">Walk</button><button data-view="behind" aria-pressed="false">Behind</button><button data-view="plan" aria-pressed="false">Above</button></span>
+      <span role="group"
+        aria-label="Light"><button data-hour="two">Day</button><button data-hour="gold">Golden</button><button data-hour="dusk">Dusk</button></span>
+      <span role="group" aria-label="For fun"><button id="party" aria-pressed="false">Party</button><button id="film">Film</button><button id="photo">Photo</button><button id="tossb1" title="Paper in the bin (T)">Toss</button></span>
+      <button id="voice" aria-pressed="true">Voices</button>
+    </div>
+    <div id="hint" aria-live="polite"></div>
+    <section id="panel" hidden></section>
+    <div id="fade" hidden aria-live="polite"></div>
+    <div id="note" role="status" hidden></div>
+    <div id="load">
+      <div>
+        <p id="loadt">Opening the office</p>
+        <div id="barbox"><i id="bar"></i></div>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "open-plan-office",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An office you walk around in, where the people are your AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "open-plan": "bin/open-plan.mjs" },
+  "engines": { "node": ">=22" },
+  "files": ["bin", "office", "office.mjs", "web", "!web/data/said"],
+  "scripts": {
+    "start": "node bin/open-plan.mjs",
+    "check": "node bin/open-plan.mjs check",
+    "test": "node --test test/*.test.mjs",
+    "test:real": "node --test test/real/agents.mjs"
+  },
+  "keywords": ["ai-agents", "claude-code", "codex", "grok", "3d", "office"]
+}

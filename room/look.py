@@ -1,0 +1,8 @@
+import bpy,sys,os,math
+from mathutils import Vector
+R=os.path.dirname(os.path.abspath(bpy.data.filepath)); A=sys.argv[sys.argv.index('--')+1:]; HOUR=A[0]; BAYS=3; MAIN=1; exec(open(R+'/light2.py').read())
+S.cycles.samples=int(A[1]); S.cycles.use_denoising=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure={'two':.2,'gold':.6,'dusk':1.4}[HOUR]; S.render.resolution_x,S.render.resolution_y=1200,640
+im=bpy.data.images.load(R+f'/../bb/work/film/stills/panoc_{HOUR}0.png'); bpy.ops.mesh.primitive_plane_add(size=1); v=bpy.context.object; v.scale=(110,62,1); v.rotation_euler=(math.radians(90),0,math.radians(180)); v.location=(14,62,4); m=bpy.data.materials.new('v'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); e=t.nodes.new('ShaderNodeEmission'); i=t.nodes.new('ShaderNodeTexImage'); i.image=im; o=t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(i.outputs[0],e.inputs[0]); t.links.new(e.outputs[0],o.inputs[0]); e.inputs[1].default_value={'two':3,'gold':1.6,'dusk':.5}[HOUR]; v.data.materials.append(m); v.visible_diffuse=False; v.visible_shadow=False
+V={'a':((1.2,-3.2,1.65),(14,2.6,1.2),22),'b':((16,-5.5,1.65),(9,4.5,1.2),22),'c':((9.3,-1.2,1.6),(3.5,-6.5,1.3),22),'d':((9.0,5.6,1.5),(12.2,2.4,.9),30),'e':((14,-2,1.6),(24,1,1.4),22)}
+for k in A[2:]:
+    p,q,f=V[k]; c=bpy.data.cameras.new(k); c.lens=f; c.clip_end=300; o=bpy.data.objects.new(k,c); S.collection.objects.link(o); o.location=p; o.rotation_euler=(Vector(q)-Vector(p)).to_track_quat('-Z','Y').to_euler(); S.camera=o; S.render.filepath=f'{R}/look_{HOUR}_{k}.png'; bpy.ops.render.render(write_still=True); print('LOOK',k)

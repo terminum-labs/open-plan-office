@@ -1,0 +1,11 @@
+*
+!web
+!site
+!bin
+!office
+!office.mjs
+!package.json
+!README.md
+!LICENSE
+site/dist
+**/.*

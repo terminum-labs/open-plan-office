@@ -1,0 +1,187 @@
+CREDITS
+
+People and their movements, including the dancing, clapping and cheering
+Microsoft Rocketbox avatar library, https://github.com/microsoft/Microsoft-Rocketbox
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Materials, furniture and plants
+Poly Haven, https://polyhaven.com, CC0 (free for any use)
+- Bar Chair Round 01 by Dairon Sanchez
+- Binder Notebook by DaDrood
+- Book Encyclopedia Set 01 by John Malcolm
+- Brick Wall 001 by Rob Tuytel, Dimitrios Savva
+- Calathea Orbifolia 01 by Rob Tuytel, Rico Cilliers
+- Ceramic Vase 01 by James Ray Cock
+- Classic Laptop by Arrangemonk
+- Concrete Wall 008 by Dario Barresi, Charlotte Baglioni
+- Desk Lamp Arm 01 by Yann Kervran, Kuutti Siitonen
+- Drawer Cabinet by Ulan Cabanilla
+- Fabric Pattern 07 by Rob Tuytel
+- Korean Fire Extinguisher 01 by UM JOORIN
+- Laminate Floor 02 by Dario Barresi, Charlotte Baglioni
+- Mid Century Lounge Chair by Kuutti Siitonen
+- Modern Ceiling Lamp 01 by James Ray Cock
+- Modern Coffee Table 01 by Amin
+- Office Notepads by Ulan Cabanilla
+- Pachira Aquatica 01 by Rob Tuytel, Rico Cilliers
+- Painted Plaster Wall by Amal Kumar
+- Potted Plant 01 by Rico Cilliers
+- Potted Plant 02 by Rico Cilliers
+- Potted Plant 04 by James Ray Cock
+- Sofa 02 by Kirill Sannikov
+- Stationery Supplies by Mateusz Sadek
+- Steel Frame Shelves 03 by Ulan Cabanilla
+- Throw Pillows 01 by Serhii Khromov
+- Vintage Electric Kettle by SV Garip
+- Wall Clock by PierreB3D
+
+The view of London, and of the street outside the pub
+Still pictures made with Boris Bikes, MIT licence, Copyright (c) 2026 Boris Bikes contributors
+Streets and buildings: © OpenStreetMap contributors, Open Database License, https://www.openstreetmap.org/copyright
+Some building heights: Overture Maps Foundation, https://docs.overturemaps.org/attribution/
+Cycle docks: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016
+Skies and surfaces: Poly Haven, https://polyhaven.com, CC0
+Some buildings, statues and cars in Boris Bikes start from these models, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), changed. Their makers have not endorsed this office.
+- Churchill And Roosevelt Allies Sculpture by artfletch, https://sketchfab.com/3d-models/3d0d1c13a58e42908100c9ebe0831098
+- St Bartholomew’s Gatehouse by artfletch, https://sketchfab.com/3d-models/921c4b566c174448a88dee9344cdb2e5
+- The Blackfriar Pub by artfletch, https://sketchfab.com/3d-models/6ae0cb0aecf8494aa908f6ba92afd5f9
+- British Compact '67 - Low poly model by Daniel Zhabotinsky, https://sketchfab.com/3d-models/1269720ec7b84c899eac77c1d325141e
+- British van - Low poly model by Daniel Zhabotinsky, https://sketchfab.com/3d-models/1c9a72bc6c77450194ad55c4b7ff7b5b
+- Buxton Memorial Drinking Fountain by artfletch, https://sketchfab.com/3d-models/79d52c55d1814ca3a76458f32e5f5287
+- Cab Shelter Northumberland Avenue by artfletch, https://sketchfab.com/3d-models/e2f1342d70d54eb2867cb58c7dd57938
+- Cab Shelter Russell Square by artfletch, https://sketchfab.com/3d-models/64a1938a6d644af591df52fd6a25e3cc
+- Cab Shelter Temple by artfletch, https://sketchfab.com/3d-models/42333fd139514c0b96b8f09f0af02421
+- Victoria Embankment Camel Bench by artfletch, https://sketchfab.com/3d-models/ec4cc34bee7242fb8b660e147b952bee
+- Edward VII Post Box by artfletch, https://sketchfab.com/3d-models/0c19bbe155ac495f8a3f26c6f4d7e174
+- Charing Cross Eleanor Cross by artfletch, https://sketchfab.com/3d-models/205b448320914293b14bc32a9adf3362
+- British compact car - Low poly model by Daniel Zhabotinsky, https://sketchfab.com/3d-models/f1e9c43c61bb492a9b15d84f9a16c0f7
+- Nelson's Column Lion (Quick and Dirty) by JackMGlauser, https://sketchfab.com/3d-models/8d4fb093e79b4750ade48f8f8c1a02fd
+- The Old Curiosity Shop by artfletch, https://sketchfab.com/3d-models/4697dfc2502b4654b3f1aec8006a8256
+- Generic passenger car pack by Comrade1280, https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5
+- St Paul's Statue Of Queen Anne by artfletch, https://sketchfab.com/3d-models/9d41f533c1124cd6b2277208c874bc40
+- Smallest Police Station by artfletch, https://sketchfab.com/3d-models/8531bb7221784af08731496649192ac8
+- Soho Square Gardener's Shed by artfletch, https://sketchfab.com/3d-models/d8322abd6a8048ba9375d0fc82d10af6
+- St John's Gate Clerkenwell by artfletch, https://sketchfab.com/3d-models/a123692de6d54ece9f4f120fca9f61d3
+- Temple Bar Gate by artfletch, https://sketchfab.com/3d-models/a53e87db8f63477da1c56da4bf39c297
+- Temple Bar Memorial by artfletch, https://sketchfab.com/3d-models/267a680749a34626922f0bfed118e758
+- Trafalgar Square Street Lamp by artfletch, https://sketchfab.com/3d-models/e50a861d8838458e92372f09d0ec2919
+- Wellington Arch by artfletch, https://sketchfab.com/3d-models/47b3fd592b1a4d0aa4e248dfcc361db8
+
+Drawing in the browser
+three.js 0.188.0, unchanged, https://threejs.org
+MIT License, Copyright 2010-2026 Three.js Authors. The terms are those given for Rocketbox above
+
+Free voices
+Kokoro-82M by hexgrad, Apache licence 2.0, through kokoro-js
+The lines the practice agents speak on the public page were recorded with it.
+
+Typeface
+Schibsted Grotesk by Bakken & Bæck and Henrik Kongsvoll, SIL Open Font License 1.1, unchanged, from Google Fonts
+https://github.com/schibsted/schibsted-grotesk
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
